@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Туман">
+  <title>Туман — карта исследования</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- Верх: текущий район -->
+  <div id="district" class="card">
+    <div class="row">
+      <span id="districtName">Определяю район…</span>
+      <span id="districtPct">—</span>
+    </div>
+    <div class="bar"><div id="districtBar"></div></div>
+  </div>
+
+  <!-- Низ слева: точная локация -->
+  <div id="coords" class="card">
+    <div id="coordsText">Ожидание GPS…</div>
+    <div id="accText" class="muted"></div>
+  </div>
+
+  <!-- Низ справа: кнопки -->
+  <div id="buttons">
+    <button id="btnFollow" class="fab active" title="Следовать за мной">◎</button>
+    <button id="btnMenu" class="fab" title="Меню">☰</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Панель профиля / статистики -->
+  <div id="panel" class="hidden">
+    <div class="panel-head">
+      <b>Профиль исследователя</b>
+      <button id="btnClose" class="x">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="level">
+        <div class="row"><span>Уровень <b id="lvl">1</b></span><span id="xpText" class="muted"></span></div>
+        <div class="bar"><div id="xpBar"></div></div>
+      </div>
+      <div class="stats">
+        <div><b id="stCells">0</b><span>клеток открыто</span></div>
+        <div><b id="stArea">0</b><span>км² исследовано</span></div>
+        <div><b id="stDist">0</b><span>км пройдено</span></div>
+        <div><b id="stRadius">0</b><span>м радиус обзора</span></div>
+      </div>
+
+      <h4>Прокачка</h4>
+      <div id="perks"></div>
+
+      <h4>Районы</h4>
+      <div id="districtList" class="muted">Пока нет</div>
+
+      <h4>Настройки</h4>
+      <label class="toggle"><input type="checkbox" id="optWake"> Не гасить экран во время прогулки</label>
+
+      <h4>Сохранение прогресса</h4>
+      <p class="muted small">Прогресс хранится на телефоне автоматически. Сделай резервную копию файлом — её можно загрузить на другом телефоне или после переустановки (данные объединяются, ничего не теряется).</p>
+      <div class="btnrow">
+        <button id="btnExport">Скачать копию</button>
+        <button id="btnImport">Загрузить копию</button>
+        <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      </div>
+      <p class="muted small" id="saveInfo"></p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
